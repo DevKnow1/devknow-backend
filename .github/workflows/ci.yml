@@ -1,0 +1,39 @@
+# CI del backend: los cuatro chequeos de la métrica 8 del plan de calidad (cap. 8.1).
+# Ninguna rama se integra si alguno falla (requiere la protección de rama en develop y main).
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (tipos, analisis estatico, pruebas, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Verificacion de tipos (compilacion)
+        run: mvn -B -ntp compile
+
+      - name: Analisis estatico (PMD)
+        run: mvn -B -ntp pmd:check
+
+      - name: Pruebas unitarias
+        run: mvn -B -ntp test
+
+      - name: Build
+        run: mvn -B -ntp -DskipTests package
