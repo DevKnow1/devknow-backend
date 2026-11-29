@@ -1,5 +1,6 @@
 package com.devknow.common;
 
+import com.devknow.ai.AiProviderException;
 import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -57,6 +58,11 @@ public class GlobalExceptionHandler {
             .body(ApiError.of(HttpStatus.UNAUTHORIZED, "Autenticación requerida."));
     }
 
+    @ExceptionHandler(AiProviderException.class)
+    public ResponseEntity<ApiError> ai(AiProviderException e) {
+        HttpStatus s = e.getKind() == AiProviderException.Kind.QUOTA ? HttpStatus.TOO_MANY_REQUESTS : HttpStatus.SERVICE_UNAVAILABLE;
+        return ResponseEntity.status(s).body(ApiError.of(s, e.getMessage()));
+    }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiError> other(Exception e) {
