@@ -49,7 +49,7 @@ devknow:
     chunk-overlap: ${CHUNK_OVERLAP:150}
     embedding-batch-size: ${EMBEDDING_BATCH_SIZE:16}
   rag:
-    top-k: ${RAG_TOP_K:5}
+    top-k: ${RAG_TOP_K:8}            # 8: las preguntas que cruzan documentos necesitan cupo fuera del doc dominante
     min-score: ${RAG_MIN_SCORE:0.30}         # RF-17: umbral de relevancia (similitud coseno)
     max-context-chars: ${RAG_MAX_CONTEXT_CHARS:6000}   # RNF-03
     history-messages: ${RAG_HISTORY_MESSAGES:6}        # RF-23
@@ -60,6 +60,7 @@ devknow:
     embedding-model: ${AI_EMBEDDING_MODEL:nomic-embed-text}
     chat-model: ${AI_CHAT_MODEL:llama3.1}
     embedding-dimension: ${EMBEDDING_DIMENSION:768}
+    send-dimensions: ${AI_SEND_DIMENSIONS:false}  # true: pide al proveedor vectores de embedding-dimension (Gemini)
     timeout: ${AI_TIMEOUT:30s}               # RNF-16
     max-retries: ${AI_MAX_RETRIES:2}         # RNF-27: reintentos limitados
     temperature: ${AI_TEMPERATURE:0.2}
